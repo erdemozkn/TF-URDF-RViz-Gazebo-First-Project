@@ -8,7 +8,7 @@ from ament_index_python.packages import get_package_share_path
 
 def generate_launch_description():
 
-    urdf_path = os.path.join(get_package_share_path('my_robot_description'), 'urdf', 'first_robot.urdf.xacro')
+    urdf_path = os.path.join(get_package_share_path('my_robot_description'), 'urdf', 'standalone_arm.urdf.xacro')
 
     robot_description= ParameterValue(Command(['xacro ', urdf_path]), value_type=str)
     
@@ -16,7 +16,7 @@ def generate_launch_description():
     
     joint_state_publisher_gui = Node(package='joint_state_publisher_gui', executable='joint_state_publisher_gui')
 
-    urdf_config = os.path.join(get_package_share_path('my_robot_description'), 'rviz', 'urdf_config.rviz')
+    urdf_config = os.path.join(get_package_share_path('my_robot_description'), 'rviz', 'urdf_arm_config.rviz')
 
     rviz2 = Node(package='rviz2', executable='rviz2', arguments=['-d', urdf_config])
 
